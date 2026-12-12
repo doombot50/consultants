@@ -14,10 +14,10 @@
 /* VOICE work: a reference tool for someone who knows Louisiana politics
    IDEA the House Clerk's printed seating chart, used as a lookup board
    PICTURE the 104-seat chamber grid; Democratic seats light up by consultant overlap with the selected member
-   COLOUR stone ground, black ink, caucus blue for Democratic seats, brick for the selected seat
+   COLOUR stone ground, black ink, caucus blue for Democratic seats, black ink outline for the selected seat (no red: it reads as the other party)
    TYPE Schibsted Grotesk throughout, weight for hierarchy
    LAYOUT laptop: chamber left, member card right, shared-firm table below; phone: title, chamber (scrolls sideways), card */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#5d5850,#a39c92);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#cfc9bf,#3a3530);--gop:light-dark(#d6d1c8,#2a2622);--blue:light-dark(#2346a8,#6f8fff);--blue0:light-dark(#dfe5f5,#25304f);--brick:#c8371e}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#5d5850,#a39c92);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#cfc9bf,#3a3530);--gop:light-dark(#d6d1c8,#2a2622);--blue:light-dark(#2346a8,#6f8fff);--blue0:light-dark(#dfe5f5,#25304f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -51,8 +51,8 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:
 .seat.dem{cursor:pointer;color:#fff;background:var(--blue)}
 .seat.dem.nodata{background:repeating-linear-gradient(135deg,var(--blue0) 0 5px,var(--panel) 5px 9px);color:var(--ink)}
 .seat.dem:hover{outline:2px solid var(--ink)}
-.seat.dem:focus-visible{outline:3px solid var(--brick);outline-offset:1px}
-.seat.sel{outline:3px solid var(--brick);outline-offset:1px;z-index:2}
+.seat.dem:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.seat.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:2}
 .seat.vac{background:transparent;border:1px dashed var(--rule)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--mute);margin-top:6px}
 .ramp{width:140px;height:10px;border-radius:2px;background:linear-gradient(90deg,var(--blue0),var(--blue))}
@@ -71,10 +71,11 @@ h3{font-size:17px;margin:18px 0 8px}
 .row .amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{grid-column:1/-1;height:6px;background:var(--blue0);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue)}
-.bar.sim i{background:var(--brick)}
+.bar.sim i{background:var(--mute)}
 .sub{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .chip{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:20px;padding:2px 9px;margin:2px 4px 0 0;cursor:pointer;min-height:28px}
 .chip:hover{border-color:var(--blue);color:var(--blue)}
+.cf a{color:var(--blue);font-weight:700}
 .empty-note{color:var(--mute);font-size:15px}
 table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}

@@ -48,7 +48,8 @@ function render(){
   h+=`<h3>Most similar consultant mix</h3>`+(m.sim.length?m.sim.map(([k,v,sh])=>`<div class="row"><button class="chip" data-k="${k}" style="justify-self:start;font-weight:700">${esc(byK[k].n)}<span class="tag">${byK[k].ch==="senate"?"Senate":"House"} ${byK[k].d}</span></button><span class="amt">${Math.round(v*100)}%</span><div class="bar sim"><i style="width:${Math.max(2,v*100)}%"></i></div><div class="sub">Shared: ${sh.map(esc).join(", ")}</div></div>`).join(""):`<p class="empty-note">No other Democratic legislator uses any of these firms.</p>`);
  }
  if(m.other&&m.other.length) h+=`<details style="margin-top:14px"><summary>Largest other payees</summary>${m.other.map(([n,a])=>`<div class="row"><span>${esc(n)}</span><span class="amt">${money(a)}</span></div>`).join("")}</details>`;
- h+=`<p class="sub" style="margin-top:12px">Committees matched: ${m.committees.map(esc).join("; ")||"none"}</p>`;
+ const cf=n=>`<a href="https://finance.charliestephens.xyz/#/campaign/${encodeURIComponent(n)}" target="_blank" rel="noopener">${esc(n)}</a>`;
+ h+=`<p class="sub cf" style="margin-top:12px">${m.committees.length?`Full campaign finance record: ${m.committees.map(cf).join("; ")}`:"Committees matched: none"}</p>`;
  card.innerHTML=h;
 }
 function select(k){const m=byK[k];if(!m)return;if(m.ch!==ch){ch=m.ch;fillWho()}cur=m;who.value=k;drawGrid();render();try{history.replaceState(null,"","#"+k)}catch(e){}}
