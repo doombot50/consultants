@@ -2,7 +2,7 @@
 
 Which political consultants Louisiana's legislative Democrats pay, laid out on the House and Senate seating charts. Live at [consultants.charliestephens.xyz](https://consultants.charliestephens.xyz).
 
-The page is static: `index.html` + `app.js` read `data.js`. Everything in `data.js` is built by the scripts below.
+The page is static: `index.html` + `app.js` read `data.js` and `receipts.js`. Everything in `data.js` is built by the scripts below.
 
 ## Rebuilding `data.js`
 
@@ -13,6 +13,7 @@ The page is static: `index.html` + `app.js` read `data.js`. Everything in `data.
    python scripts/build_data.py data/la_dem_consultant_agg.csv
    ```
    This writes `data.js` and checks that every member's seat matches their district on the chamber chart.
+3. **Receipts.** `python3 build_receipts.py` rebuilds `receipts.js`, which links each consultant payment to its Board of Ethics filing. It checks that every total in `data.js` adds up, so move its snapshot bounds up when `data.js` is rebuilt from newer data (see the notes at the top of the script).
 
 ## What each file does
 
@@ -23,6 +24,7 @@ The page is static: `index.html` + `app.js` read `data.js`. Everything in `data.
 | `scripts/classify.py` | Decides which payees count as consultants: known firms, or names that read like a political firm, minus stations, platforms, printers and other vendors. Payments to individuals are left out |
 | `scripts/rosters.py` | Caucus members, the committee names matched to each, and both chambers' seat layouts, districts and aisles |
 | `scripts/build_data.py` | Totals each member's consultant spending, computes overlap between members, lists each firm's PAC clients, writes `data.js` |
+| `build_receipts.py` | Matches each member's consultant totals to the individual filings behind them and writes `receipts.js` |
 
 ## Method notes
 
