@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Democratic Caucus Consultants</title>
+<meta name="description" content="Who Louisiana's legislative Democrats hire: the political consultants each member's state campaign paid since 2016, laid out on the House and Senate seating charts.">
+<link rel="icon" href="https://charliestephens.xyz/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://charliestephens.xyz/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="https://charliestephens.xyz/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference tool for someone who knows Louisiana politics
+   IDEA the House Clerk's printed seating chart, used as a lookup board
+   PICTURE the 104-seat chamber grid; Democratic seats light up by consultant overlap with the selected member
+   COLOUR stone ground, black ink, caucus blue for Democratic seats, brick for the selected seat
+   TYPE Schibsted Grotesk throughout, weight for hierarchy
+   LAYOUT laptop: chamber left, member card right, shared-firm table below; phone: title, chamber (scrolls sideways), card */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#5d5850,#a39c92);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#cfc9bf,#3a3530);--gop:light-dark(#d6d1c8,#2a2622);--blue:light-dark(#2346a8,#6f8fff);--blue0:light-dark(#dfe5f5,#25304f);--brick:#c8371e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.home{display:inline-block;font-size:14px;font-weight:700;color:var(--mute);text-decoration:none;margin-bottom:14px}
+.home:hover{color:var(--ink)}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.lede{margin:0;color:var(--mute);max-width:70ch}
+.main{display:grid;gap:24px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;margin-top:22px}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}}
+.chamber{background:var(--panel);border:1px solid var(--rule);padding:16px 14px 12px}
+.scroll{overflow-x:auto}
+.grid{display:grid;gap:5px;padding:4px 2px 10px}
+.grid.house{min-width:700px}
+.grid.senate{min-width:440px;max-width:680px;margin:0 auto}
+.aisle{border-inline:1px dashed var(--rule);margin-block:-5px}
+.aisle.A{background:color-mix(in srgb,var(--rule) 35%,var(--panel))}
+.aisle{margin-block:-3px}
+.dais{margin:6px auto 2px;max-width:420px;text-align:center;border:2px solid var(--ink);border-radius:60px 60px 6px 6px;padding:10px 14px 8px;font-size:13px;line-height:1.3}
+.dais strong{display:block;font-size:15px}
+.tabs{display:flex;gap:6px}
+.tab{appearance:none;font:inherit;font-weight:700;border:1px solid var(--rule);background:transparent;color:var(--ink);padding:8px 16px;border-radius:4px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{font-size:12px;font-weight:500;color:var(--mute);margin-left:4px}
+.seat{appearance:none;border:0;font:inherit;text-align:left;padding:5px 6px 4px;min-height:44px;background:var(--gop);color:var(--mute);border-radius:3px;font-size:13px;line-height:1.15;cursor:default;position:relative;transition:transform .15s}
+.seat b{display:block;font-weight:700;font-size:13px}
+.seat .ln{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat.empty{visibility:hidden}
+.seat.dem{cursor:pointer;color:#fff;background:var(--blue)}
+.seat.dem.nodata{background:repeating-linear-gradient(135deg,var(--blue0) 0 5px,var(--panel) 5px 9px);color:var(--ink)}
+.seat.dem:hover{outline:2px solid var(--ink)}
+.seat.dem:focus-visible{outline:3px solid var(--brick);outline-offset:1px}
+.seat.sel{outline:3px solid var(--brick);outline-offset:1px;z-index:2}
+.seat.vac{background:transparent;border:1px dashed var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--mute);margin-top:6px}
+.ramp{width:140px;height:10px;border-radius:2px;background:linear-gradient(90deg,var(--blue0),var(--blue))}
+.sw{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:5px}
+.pick{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:4px;min-height:44px;max-width:100%}
+.card{background:var(--panel);border:1px solid var(--rule);padding:20px}
+.card h2{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0 0 4px}
+.where{color:var(--mute);margin:0 0 14px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:1px solid var(--rule);padding:10px 0;margin-bottom:16px}
+.figs div{font-size:13px;color:var(--mute)}
+.figs strong{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+h3{font-size:17px;margin:18px 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row .nm{font-weight:700}
+.row .amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{grid-column:1/-1;height:6px;background:var(--blue0);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar.sim i{background:var(--brick)}
+.sub{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.chip{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:20px;padding:2px 9px;margin:2px 4px 0 0;cursor:pointer;min-height:28px}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.empty-note{color:var(--mute);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.notes{font-size:15px;color:var(--mute)}
+.notes p{margin:0 0 10px}
+details summary{cursor:pointer;font-weight:700;color:var(--ink)}
+@media(max-width:600px){.figs strong{font-size:18px}.card{padding:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 4px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){.seat{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="home" href="https://charliestephens.xyz">← charliestephens.xyz</a>
+<h1>Who Louisiana's legislative Democrats hire</h1>
+<p class="lede">Blue seats are Democratic members, placed as on the chamber's official seating chart, labelled by district. Pick one to see the consultants their state campaign paid since 2016. The other blue seats then shade by how much of their consultant spending goes to the same firms; similarity is compared across both chambers.</p>
+<div class="main">
+ <section class="chamber" aria-label="House seating chart">
+  <div class="pick"><div class="tabs" role="group" aria-label="Chamber"><button type="button" class="tab" data-ch="house">House</button><button type="button" class="tab" data-ch="senate">Senate</button></div><label for="who" class="sr">Member</label><select id="who"></select></div>
+  <div class="scroll"><div class="grid" id="grid"></div><div class="dais" id="dais"></div></div>
+  <p class="sub" id="asof" style="margin:4px 0 0"></p>
+  <div class="legend">
+   <span>Overlap with selected member</span><span class="ramp" aria-hidden="true"></span><span>0% to 100%</span>
+   <span><i class="sw" style="background:var(--gop)"></i>Republican</span>
+   <span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--blue0) 0 4px,var(--panel) 4px 7px)"></i>No consultant payments found</span>
+  </div>
+ </section>
+ <aside class="card" id="card" aria-live="polite"></aside>
+</div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="wrap two">
+ <div>
+  <h3 style="font-size:22px;margin-top:0" id="sharedh">Firms that work for more than one member</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Firm</th><th>Members</th><th style="text-align:right">Paid by caucus</th></tr></thead><tbody id="shared"></tbody></table></div>
+ </div>
+ <div class="notes">
+  <h3 style="font-size:22px;margin-top:0;color:var(--ink)">How this was built</h3>
+  <p>Payments come from each member's state campaign committees in Louisiana Board of Ethics expenditure reports, 2016 to November 2026, via the export from finance.charliestephens.xyz. Federal committees are not included.</p>
+  <p>A payee counts as a consultant when it is one of the top firms already identified, or its name reads like a political firm (consulting, strategies, media, communications, research and similar). TV stations, billboards, printers, platforms, caucus dues and payments to individuals are left out, so staff paid as individuals do not show up.</p>
+  <p>Overlap is the share of two members' consultant spending that goes to the same firms: for each firm, take the smaller of the two members' shares, then add them up. 100% means identical mixes.</p>
+  <details><summary>Matching notes</summary><p>Pat Moore (District 17) had no matching committee in the export. Ed Larvadain III and Ken Brass's committees are filed without a party code. Terry Landry Jr. uses only the committee filed with "Jr."; Kyle Green Jr. excludes the 2019 "Kyle M. Green Sr" committee. Royce Duplessis's totals include his 2025 New Orleans mayoral race; Katrina Jackson-Andrews's include her House years. Larry Selders (Senate District 14, seat 33) has not been added to the spending data yet. District 92 is listed as Gregory Carroll on the House roster; some trackers list it as vacant.</p></details>
+ </div>
+</div></section>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
