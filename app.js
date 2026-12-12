@@ -14,7 +14,7 @@ function drawGrid(){
  if(cur) cur.sim.forEach(s=>sims[s[0]]=s[1]);
  grid.className="grid "+ch;
  const A=C.aisles||{},ncol=C.rows[0].length;
- grid.style.gridTemplateColumns=Array.from({length:ncol},(_,i)=>"minmax(0,1fr)"+(A[i+1]?(A[i+1]==="A"?" 34px":" 10px"):"")).join(" ");
+ grid.style.gridTemplateColumns=Array.from({length:ncol},(_,i)=>"minmax(0,1fr)"+(A[i+1]?(A[i+1]==="A"?" var(--aA)":" var(--aa)"):"")).join(" ");
  const ais=ci=>A[ci+1]?`<div class="aisle ${A[ci+1]}" aria-hidden="true"></div>`:"";
  grid.innerHTML=C.rows.map(r=>r.map((s,ci)=>{
   if(!s) return '<div class="seat empty"></div>'+ais(ci);
@@ -32,7 +32,7 @@ function drawGrid(){
 }
 function render(){
  const m=cur,share=m.total?Math.round(100*m.cons/m.total)+"%":"–";
- let h=`<h2>${esc(m.n)}</h2><p class="where">${m.ch==="senate"?"Senate":"House"} District ${m.d}, ${esc(m.c)}. Seat ${m.s}.</p>
+ let h=`<button type="button" class="back">↑ Back to seating chart</button><h2>${esc(m.n)}</h2><p class="where">${m.ch==="senate"?"Senate":"House"} District ${m.d}, ${esc(m.c)}. Seat ${m.s}.</p>
  <div class="figs"><div>Campaign spending<strong>${m.pending?"–":money(m.total)}</strong></div><div>To consultants<strong>${m.pending?"–":money(m.cons)}</strong></div><div>Share<strong>${share}</strong></div></div>`;
  if(m.pending) h+=`<p class="empty-note">Campaign spending for this member has not been added yet.</p>`;
  else if(!m.total) h+=`<p class="empty-note">No state campaign committee for this member matched in the export.</p>`;
@@ -52,7 +52,9 @@ function render(){
  card.innerHTML=h;
 }
 function select(k){const m=byK[k];if(!m)return;if(m.ch!==ch){ch=m.ch;fillWho()}cur=m;who.value=k;drawGrid();render();try{history.replaceState(null,"","#"+k)}catch(e){}}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){select(b.dataset.k);return}const t=e.target.closest(".tab");if(t&&t.dataset.ch!==ch){ch=t.dataset.ch;fillWho();const first=D.members.filter(m=>m.ch===ch).sort((a,b)=>b.cons-a.cons)[0];select(first.k)}});
+const phone=matchMedia("(max-width:600px)");
+const smooth=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+document.addEventListener("click",e=>{if(e.target.closest(".back")){document.querySelector(".chamber").scrollIntoView({behavior:smooth});return}const b=e.target.closest("[data-k]");if(b){select(b.dataset.k);if(phone.matches)card.scrollIntoView({behavior:smooth});return}const t=e.target.closest(".tab");if(t&&t.dataset.ch!==ch){ch=t.dataset.ch;fillWho();const first=D.members.filter(m=>m.ch===ch).sort((a,b)=>b.cons-a.cons)[0];select(first.k)}});
 who.addEventListener("change",()=>select(who.value));
 fillWho();
 const h0=location.hash.slice(1);

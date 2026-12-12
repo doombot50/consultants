@@ -85,9 +85,35 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .notes{font-size:15px;color:var(--mute)}
 .notes p{margin:0 0 10px}
 details summary{cursor:pointer;font-weight:700;color:var(--ink)}
-@media(max-width:600px){.figs strong{font-size:18px}.card{padding:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 4px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}}
+@media(max-width:600px){.figs strong{font-size:18px}.card{padding:16px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:0}.stack td[data-l=Members]{grid-column:1/-1;grid-row:2}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){.seat{transition:none}}
+:root{--aA:34px;--aa:10px}
+.back{display:none}
+@media(max-width:600px){
+ :root{--aA:12px;--aa:5px}
+ .band{padding-inline:12px}
+ .main{gap:16px;margin-top:16px}
+ .chamber{margin-inline:-12px;border-inline:0;padding:12px 8px 10px}
+ .pick{gap:8px}.pick select{flex:1 1 100%}
+ .tabs{flex:1 1 100%}.tab{flex:1}
+ .grid{gap:3px;padding:2px 0 8px}
+ .aisle{margin-block:-2px}
+ .grid.house,.grid.senate{min-width:0}
+ .grid.house .seat{min-height:36px;padding:0;text-align:center;display:grid;place-items:center;font-size:12px}
+ .grid.house .seat b{font-size:12px;letter-spacing:-.02em}
+ .grid.house .seat .ln{display:none}
+ .grid.senate .seat{min-height:44px;font-size:12px}
+ .seat.sel{outline-width:2px}
+ .dais{font-size:12px;padding:8px 10px 6px}
+ .legend{gap:6px 14px;font-size:12px}
+ .ramp{width:90px}
+ .card{margin-inline:-12px;border-inline:0;scroll-margin-top:8px}
+ .card h2{font-size:26px}
+ .figs{align-items:end}
+ .back{display:inline-flex;align-items:center;min-height:36px;margin:0 0 6px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--blue);cursor:pointer}
+ .chamber{scroll-margin-top:8px}
+}
 </style>
 </head>
 <body>
