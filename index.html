@@ -75,6 +75,13 @@ h3{font-size:17px;margin:18px 0 8px}
 .sub{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .chip{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:20px;padding:2px 9px;margin:2px 4px 0 0;cursor:pointer;min-height:28px}
 .chip:hover{border-color:var(--blue);color:var(--blue)}
+.rc{grid-column:1/-1;font-size:13px;margin-top:2px}
+.rc summary{font-weight:500;color:var(--blue);font-size:13px;min-height:28px;display:flex;align-items:center}
+.rc table{font-size:13px;margin-top:4px;background:transparent}
+.rc th,.rc td{padding:4px 6px}
+.rc td a{color:var(--blue);white-space:nowrap}
+.rc .as{display:block;color:var(--mute);font-size:12px}
+.rc-none{font-style:italic}
 .cf a{color:var(--blue);font-weight:700}
 .empty-note{color:var(--mute);font-size:15px}
 table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
@@ -145,11 +152,13 @@ details summary{cursor:pointer;font-weight:700;color:var(--ink)}
   <h3 style="font-size:22px;margin-top:0;color:var(--ink)">How this was built</h3>
   <p>Payments come from each member's state campaign committees in Louisiana Board of Ethics expenditure reports, 2016 to November 2026, via the export from finance.charliestephens.xyz. Federal committees are not included.</p>
   <p>A payee counts as a consultant when it is one of the top firms already identified, or its name reads like a political firm (consulting, strategies, media, communications, research and similar). TV stations, billboards, printers, platforms, caucus dues and payments to individuals are left out, so staff paid as individuals do not show up.</p>
+  <p>Every consultant payment links to its source: open "source filings" under a firm to see each payment's date and amount, and the certified report it appears on, as a PDF on the Board of Ethics site. Payee names are listed as filed when the filing spells the firm differently.</p>
   <p>Overlap is the share of two members' consultant spending that goes to the same firms: for each firm, take the smaller of the two members' shares, then add them up. 100% means identical mixes.</p>
   <details><summary>Matching notes</summary><p>Pat Moore (District 17) had no matching committee in the export. Ed Larvadain III and Ken Brass's committees are filed without a party code. Terry Landry Jr. uses only the committee filed with "Jr."; Kyle Green Jr. excludes the 2019 "Kyle M. Green Sr" committee. Royce Duplessis's totals include his 2025 New Orleans mayoral race; Katrina Jackson-Andrews's include her House years. Larry Selders (Senate District 14, seat 33) has not been added to the spending data yet. District 92 is listed as Gregory Carroll on the House roster; some trackers list it as vacant.</p></details>
  </div>
 </div></section>
 <script src="data.js"></script>
+<script src="receipts.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

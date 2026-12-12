@@ -30,6 +30,16 @@ function drawGrid(){
  document.getElementById("sharedh").textContent="Firms that work for more than one "+(ch==="senate"?"senator":"representative");
  document.getElementById("shared").innerHTML=C.top.map(([f,a])=>`<tr><td data-l="Firm"><strong>${esc(f)}</strong></td><td data-l="Members">${D.members.filter(m=>m.ch===ch&&m.firms.some(x=>x[0]===f)).map(m=>`<button class="chip" data-k="${m.k}">${esc(last(m))}</button>`).join("")}</td><td class="n" data-l="Paid">${money(a)}</td></tr>`).join("")||'<tr><td colspan="3">No firm works for more than one member here.</td></tr>';
 }
+const R=window.R||{};
+const pdf=rn=>"https://eap.ethics.la.gov/CFSearch/"+encodeURIComponent(rn)+".pdf";
+const fdate=d=>{const[y,mo,da]=d.split("-");return `${+mo}/${+da}/${y}`};
+const cents=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function receipts(m,f){
+ const list=(R[m.k]||{})[f];
+ if(!list||!list.length) return `<div class="sub rc-none">No matching payment found in the current Board of Ethics filings.</div>`;
+ const nf=f.toUpperCase().replace(/[^A-Z]/g,"");
+ return `<details class="rc"><summary>${list.length} payment${list.length>1?"s":""} · source filings</summary><table><thead><tr><th>Date</th><th class="n">Amount</th><th>Filing</th></tr></thead><tbody>${list.map(([d,a,rn,p])=>`<tr><td>${fdate(d)}${p.toUpperCase().replace(/[^A-Z]/g,"").startsWith(nf)?"":`<span class="as">filed as ${esc(p)}</span>`}</td><td class="n">${cents(a)}</td><td><a href="${pdf(rn)}" target="_blank" rel="noopener">${esc(rn)} ↗</a></td></tr>`).join("")}</tbody></table></details>`;
+}
 function render(){
  const m=cur,share=m.total?Math.round(100*m.cons/m.total)+"%":"–";
  let h=`<button type="button" class="back">↑ Back to seating chart</button><h2>${esc(m.n)}</h2><p class="where">${m.ch==="senate"?"Senate":"House"} District ${m.d}, ${esc(m.c)}. Seat ${m.s}.</p>
@@ -43,7 +53,7 @@ function render(){
    const F=D.firms[f]||{pacs:[],npac:0};
    const others=D.members.filter(o=>o.k!==m.k&&o.firms.some(x=>x[0]===f));
    const pac=F.pacs.length?`PAC and issue clients statewide: ${F.pacs.map(p=>esc(p[0])).join(", ")}${F.npac>3?` and ${F.npac-3} more`:""}`:"";
-   return `<div class="row"><span class="nm">${esc(f)}</span><span class="amt">${money(a)}</span><div class="bar"><i style="width:${Math.max(2,100*a/top)}%"></i></div><div class="sub">${y0===y1?y0:y0+"–"+y1}${others.length?". Also hired by ":""}${others.map(o=>`<button class="chip" data-k="${o.k}">${esc(lbl(o))}</button>`).join("")}</div>${pac?`<div class="sub">${pac}</div>`:""}</div>`;
+   return `<div class="row"><span class="nm">${esc(f)}</span><span class="amt">${money(a)}</span><div class="bar"><i style="width:${Math.max(2,100*a/top)}%"></i></div><div class="sub">${y0===y1?y0:y0+"–"+y1}${others.length?". Also hired by ":""}${others.map(o=>`<button class="chip" data-k="${o.k}">${esc(lbl(o))}</button>`).join("")}</div>${pac?`<div class="sub">${pac}</div>`:""}${receipts(m,f)}</div>`;
   }).join("");
   h+=`<h3>Most similar consultant mix</h3>`+(m.sim.length?m.sim.map(([k,v,sh])=>`<div class="row"><button class="chip" data-k="${k}" style="justify-self:start;font-weight:700">${esc(byK[k].n)}<span class="tag">${byK[k].ch==="senate"?"Senate":"House"} ${byK[k].d}</span></button><span class="amt">${Math.round(v*100)}%</span><div class="bar sim"><i style="width:${Math.max(2,v*100)}%"></i></div><div class="sub">Shared: ${sh.map(esc).join(", ")}</div></div>`).join(""):`<p class="empty-note">No other Democratic legislator uses any of these firms.</p>`);
  }
