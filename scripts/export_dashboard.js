@@ -6,8 +6,12 @@
 // A no-party committee leans Republican when its name is plainly Republican, or when more
 // than 65% of its traceable spending went to GOP candidates or to vendors that are paid
 // more than 80% by GOP candidates. Committees with under $5K of traceable spending stay in.
+// Caucus members whose committees are filed without a party are listed in KEEP and always
+// stay in: a legislator's rent and dues go to vendors mostly paid by Republicans, which can
+// make a Democrat's no-party committee look Republican-leaning.
 (async () => {
   const FIRST_YEAR = 2016, LAST_YEAR = new Date().getFullYear();
+  const KEEP = new Set(["Patricia Moore"]);   // no-party committees of caucus members (see rosters.py)
   async function loadYear(y) {
     const r = await fetch(`/data/expenditures_yr${y}.json.gz`);
     if (!r.ok) return [];
@@ -55,7 +59,7 @@
     let kind;
     if (r.party === "DEM") kind = "DEM";
     else if (r.party === "REP") continue;
-    else { const c = C[r.candidate]; if (!c || /^R/.test(c.lean)) continue; kind = "PAC"; }
+    else { const c = C[r.candidate]; if (!KEEP.has(r.candidate) && (!c || /^R/.test(c.lean))) continue; kind = "PAC"; }
     const pk = norm(r.contributor), k = pk + "\t" + r.candidate + "\t" + kind;
     const o = A[k] || (A[k] = { pk, raw: r.contributor, city: r.city || "", cl: r.candidate, kind, amt: 0, rec: 0, y0: 9999, y1: 0, n: 0 });
     const a = +r.amount || 0, y = +r.date.slice(0, 4);
